@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio — nictech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --surface-hover: #18181f;
+      --border: #23232a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.125rem;
+        letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px; /* ubah jadi 50% kalau mau bulat */
+        object-fit: cover;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-hover);
+      border-color: #3f3f46;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-role {
+      font-size: 1.15rem;
+      color: #60a5fa;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #3f3f46;
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #3f3f46;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 24px;
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav a.nav-link {
+        display: none;
+      }
+      .stats-grid,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 56px 0 48px;
+      }
+      .contact-box {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+        <a href="#tentang" class="brand">
+            <img id="nav-logo" src="" alt="Logo nictech" class="brand-logo" style="display: none;" />
+            <span id="nav-brand">nictech</span>
+        </a>
+      <nav>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#keahlian" class="nav-link">Keahlian</a>
+        <a href="#proyek" class="nav-link">Proyek</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+        <a href="#" id="nav-wa" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hubungi Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Tentang -->
+    <section id="tentang" class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span id="availability">Terbuka untuk kolaborasi</span>
+        </div>
+        <h1 id="profile-name">Nama Kamu</h1>
+        <div class="hero-role" id="profile-role">Role</div>
+        <p class="hero-bio" id="profile-bio">Bio singkat...</p>
+        <div class="hero-actions">
+          <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+          <a href="#" id="hero-wa" target="_blank" rel="noopener" class="btn btn-outline">Hubungi WhatsApp</a>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Keahlian</h2>
+          <p class="section-desc">Teknologi dan tools yang biasa saya gunakan dalam pengembangan project.</p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section id="proyek">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Proyek</h2>
+          <p class="section-desc">Beberapa karya dan eksplorasi teknis yang pernah saya kerjakan.</p>
+        </div>
+        <div class="filter-bar" id="filter-bar"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Mari Terhubung</h2>
+          <p>Tertarik berdiskusi soal project, kolaborasi, atau jasa pembuatan website? Silakan hubungi saya melalui kontak di bawah.</p>
+          <div class="contact-actions" id="contact-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="footer-text"></span>
+    </div>
+  </footer>
+
+  <!-- Load file config.js -->
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      if (typeof PORTFOLIO_CONFIG === "undefined") {
+        document.body.innerHTML =
+          '<p style="color:#fff;padding:40px;font-family:sans-serif;">Error: File <code>config.js</code> tidak ditemukan. Pastikan <code>config.js</code> berada di folder yang sama dengan <code>index.html</code>.</p>';
+        return;
+      }
+
+      const { profile, stats, skills, projects } = PORTFOLIO_CONFIG;
+      const waLink = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
+        `Halo ${profile.name}, saya melihat portofolio kamu dan ingin berdiskusi.`
+      )}`;
+
+      // Update Title & Profile
+      document.title = `${profile.name} — ${profile.brandName}`;
+      document.getElementById("nav-brand").textContent = profile.brandName;
+
+      // Logo Navbar dari config.js
+      const navLogo = document.getElementById("nav-logo");
+      if (profile.logo) {
+        navLogo.src = profile.logo;
+        navLogo.alt = `Logo ${profile.brandName}`;
+        navLogo.style.display = "block";
+      } else {
+        navLogo.style.display = "none";
+      }
+
+      // Favicon dari config.js
+      if (profile.favicon) {
+        let favicon = document.querySelector("link[rel~='icon']");
+        if (!favicon) {
+          favicon = document.createElement("link");
+          favicon.rel = "icon";
+          document.head.appendChild(favicon);
+        }
+        favicon.href = profile.favicon;
+      }
+
+      document.getElementById("nav-wa").href = waLink;
+      document.getElementById("hero-wa").href = waLink;
+      document.getElementById("availability").textContent = profile.availability;
+      document.getElementById("profile-name").textContent = profile.name;
+      document.getElementById("profile-role").textContent = `${profile.role} • ${profile.location}`;
+      document.getElementById("profile-bio").textContent = profile.bio;
+
+      // Render Stats
+      const statsGrid = document.getElementById("stats-grid");
+      statsGrid.innerHTML = stats
+        .map(
+          (item) => `
+          <div class="stat-card">
+            <div class="stat-value">${item.value}</div>
+            <div class="stat-label">${item.label}</div>
+          </div>`
+        )
+        .join("");
+
+      // Render Skills
+      const skillsGrid = document.getElementById("skills-grid");
+      skillsGrid.innerHTML = skills
+        .map(
+          (group) => `
+          <div class="card">
+            <h3>${group.category}</h3>
+            <div class="tag-list">
+              ${group.items.map((tech) => `<span class="tag">${tech}</span>`).join("")}
+            </div>
+          </div>`
+        )
+        .join("");
+
+      // Render Projects + Filter
+      const categories = ["Semua", ...new Set(projects.map((p) => p.category))];
+      const filterBar = document.getElementById("filter-bar");
+      const projectsGrid = document.getElementById("projects-grid");
+
+      function renderProjects(selectedCategory) {
+        const filtered =
+          selectedCategory === "Semua"
+            ? projects
+            : projects.filter((p) => p.category === selectedCategory);
+
+        projectsGrid.innerHTML = filtered
+          .map(
+            (p) => `
+            <article class="card">
+              <div class="project-meta">
+                <span>${p.category}</span>
+                <span>${p.year}</span>
+              </div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-desc">${p.description}</p>
+              <div class="tag-list">
+                ${p.tech.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              ${
+                p.demoUrl || p.repoUrl
+                  ? `<div class="project-links">
+                      ${
+                        p.demoUrl
+                          ? `<a href="${p.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${
+                              p.category === "Cybersecurity" ? "Lihat Sertifikat" : "Live Demo"
+                            }</a>`
+                          : ""
+                      }
+                      ${
+                        p.repoUrl
+                          ? `<a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kode Sumber</a>`
+                          : ""
+                      }
+                    </div>`
+                  : ""
+              }
+            </article>`
+          )
+          .join("");
+      }
+
+      filterBar.innerHTML = categories
+        .map(
+          (cat, i) =>
+            `<button class="filter-btn ${i === 0 ? "active" : ""}" data-category="${cat}">${cat}</button>`
+        )
+        .join("");
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.category);
+      });
+
+      renderProjects("Semua");
+
+      // Render Contact Buttons
+      const contactActions = document.getElementById("contact-actions");
+      const contactButtons = [
+        `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>`,
+        profile.email
+          ? `<a href="mailto:${profile.email}" class="btn btn-outline">Email</a>`
+          : "",
+        profile.github
+          ? `<a href="${profile.github}" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>`
+          : "",
+        profile.linkedin
+          ? `<a href="${profile.linkedin}" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>`
+          : ""
+      ];
+      contactActions.innerHTML = contactButtons.filter(Boolean).join("");
+
+      // Footer
+      const year = new Date().getFullYear();
+      document.getElementById(
+        "footer-text"
+      ).textContent = `© ${year} ${profile.brandName} — ${profile.name}.`;
+    })();
+  </script>
+</body>
+</html>
